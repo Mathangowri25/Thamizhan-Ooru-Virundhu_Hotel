@@ -203,72 +203,10 @@ Core domain tables: `restaurant_info`, `restaurant_tables`, `ingredients`, `menu
 - **Node.js 20+** and `npm`
 - **PostgreSQL** (optional for local dev; defaults to SQLite `backend/smart_restaurant.db`)
 
-Install backend dependencies into `backend/.venv`:
-```powershell
-cd C:\Users\Mathan\.gemini\antigravity\scratch\smart-restaurant-system\backend
-uv sync
-```
-
-Install frontend dependencies across all 4 workspace apps:
-```powershell
-cd C:\Users\Mathan\.gemini\antigravity\scratch\smart-restaurant-system\frontends
-npm.cmd install
-```
 
 ---
 
-## 9. How to Run Locally
-
-### Option A: Launch All 4 Backends + 4 Frontends Together
-```powershell
-cd C:\Users\Mathan\.gemini\antigravity\scratch\smart-restaurant-system
-.\start_all.ps1
-```
-*(If PowerShell ExecutionPolicy blocks `.ps1`, run `powershell -ExecutionPolicy Bypass -File .\start_all.ps1`.)*
-
-### Option B: Launch Manually in Separate Terminals
-
-**Backends** (run from `backends/<service>_backend` using `..\..\backend\.venv\Scripts\python.exe`):
-```powershell
-# Terminal 1 — Waiter Backend (:8001)
-cd C:\Users\Mathan\.gemini\antigravity\scratch\smart-restaurant-system\backends\waiter_backend
-..\..\backend\.venv\Scripts\python.exe -m uvicorn main:app --reload --host 127.0.0.1 --port 8001
-
-# Terminal 2 — Chef Backend (:8002)
-cd C:\Users\Mathan\.gemini\antigravity\scratch\smart-restaurant-system\backends\chef_backend
-..\..\backend\.venv\Scripts\python.exe -m uvicorn main:app --reload --host 127.0.0.1 --port 8002
-
-# Terminal 3 — Customer Backend (:8003)
-cd C:\Users\Mathan\.gemini\antigravity\scratch\smart-restaurant-system\backends\customer_backend
-..\..\backend\.venv\Scripts\python.exe -m uvicorn main:app --reload --host 127.0.0.1 --port 8003
-
-# Terminal 4 — Admin Backend (:8004)
-cd C:\Users\Mathan\.gemini\antigravity\scratch\smart-restaurant-system\backends\admin_backend
-..\..\backend\.venv\Scripts\python.exe -m uvicorn main:app --reload --host 127.0.0.1 --port 8004
-```
-
-**Frontends** (use `npm.cmd` in Windows PowerShell):
-```powershell
-# Terminal 5 — Waiter Frontend (http://localhost:5174)
-cd C:\Users\Mathan\.gemini\antigravity\scratch\smart-restaurant-system\frontends\waiter_app
-npm.cmd run dev
-
-# Terminal 6 — Chef Frontend (http://localhost:5175)
-cd C:\Users\Mathan\.gemini\antigravity\scratch\smart-restaurant-system\frontends\chef_app
-npm.cmd run dev
-
-# Terminal 7 — Customer & Overview Frontend (http://localhost:5176)
-cd C:\Users\Mathan\.gemini\antigravity\scratch\smart-restaurant-system\frontends\customer_app
-npm.cmd run dev
-
-# Terminal 8 — Admin Frontend (http://localhost:5177)
-cd C:\Users\Mathan\.gemini\antigravity\scratch\smart-restaurant-system\frontends\admin_app
-npm.cmd run dev
-```
-
----
-
-## 10. Demo Credentials
+## 9. Demo Credentials
 
 | Role | Identifier | Password | Notes |
 |---|---|---|---|
@@ -277,26 +215,10 @@ npm.cmd run dev
 | **Customer** | `9876543210` | `customer123` | Aarav Natarajan (`4` visits, `10%` loyalty active) |
 | **Admin** | `admin@thamizhanooru.in` | `admin123` | `1` of `2` admin slots used (`1` slot open to test Max-2 rule) |
 
----
-
-## 11. Running Automated Tests
-
-```powershell
-# Backend API integration tests (6 end-to-end test cases)
-cd C:\Users\Mathan\.gemini\antigravity\scratch\smart-restaurant-system\backend
-uv run --no-sync python tests\test_api.py
-
-# Production build check for all 4 React frontends
-cd C:\Users\Mathan\.gemini\antigravity\scratch\smart-restaurant-system\frontends
-npm.cmd --workspace=waiter_app run build
-npm.cmd --workspace=chef_app run build
-npm.cmd --workspace=customer_app run build
-npm.cmd --workspace=admin_app run build
-```
 
 ---
 
-## 12. Production Deployment Guide
+## 10. Production Deployment Guide
 
 1. **Shared PostgreSQL Database**: Set `DATABASE_URL=postgresql+psycopg://USER:PASSWORD@HOST:5432/thamizhan_virundhu` and a strong `JWT_SECRET` across all 4 backend services (`backend/database/schema.sql` contains the reference PostgreSQL schema).
 2. **Build Frontends**: Run `npm.cmd --workspace=<app> run build` for each of the 4 apps to produce static `dist/` folders (with `shared_media/` bundled). Update cross-portal URLs in `frontends/shared_ui/HotelFooter.jsx` and `frontends/admin_app/src/App.jsx` from `localhost` to your production domains.
