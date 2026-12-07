@@ -1,0 +1,10 @@
+{
+  "name": "thamizhan-ooru-virundhu-frontends",
+  "private": true,
+  "workspaces": [
+    "waiter_app",
+    "chef_app",
+    "customer_app",
+    "admin_app"
+  ]
+}
